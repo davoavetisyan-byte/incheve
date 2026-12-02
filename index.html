@@ -1167,7 +1167,7 @@ body:not(.can-mgr) [data-exdel]{display:none}
 .saact{display:flex!important;flex-wrap:wrap;gap:8px}.saact .sagap{display:none}.saact .btn{flex:1 1 auto;justify-content:center}.saact .btn.primary{flex:1 1 100%;order:9;min-height:46px;font-size:15.5px}
 .cbar{background:var(--ink)!important;color:var(--bg)!important;box-shadow:0 8px 28px rgba(0,0,0,.28)!important;border-radius:14px!important;padding:12px 14px!important}.cbar b{color:inherit}.cbar .btn.primary{background:var(--good)!important;color:#fff!important;border:0!important;min-height:44px}.cbar .btn[disabled]{background:rgba(255,255,255,.18)!important;color:inherit!important;opacity:.7}
 @media(min-width:761px){.cbar{bottom:14px}}
-.shshare{display:inline-flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.btn.wa{text-decoration:none}.btn.wa{background:#1faa59!important;color:#fff!important;border:0!important;display:inline-flex;align-items:center;gap:6px}.btn.wa .li{width:17px;height:17px}.btn.wa:hover{background:#178a48!important}
+.shshare{display:inline-flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.btn.wa{text-decoration:none}.btn.wa{background:#137a3e!important;color:#fff!important;border:0!important;display:inline-flex;align-items:center;gap:6px}.btn.wa .li{width:17px;height:17px}.btn.wa:hover{background:#0f6532!important}
 .ivmode{margin:0 0 8px}
 .thead2{align-items:center!important}
 .tbk2{all:unset;cursor:pointer;box-sizing:border-box;display:inline-flex;align-items:center;gap:6px;height:46px;padding:0 16px 0 10px;border-radius:12px;background:var(--primary);color:var(--on-primary,#fff);font-weight:700;font-size:15px;flex:none;box-shadow:0 2px 6px rgba(0,0,0,.15)}
@@ -1190,7 +1190,7 @@ body:not(.can-mgr) [data-exdel]{display:none}
 .czst.on{background:var(--primary);color:var(--on-primary,#fff);box-shadow:none}.czst.ok{background:var(--good-soft);color:var(--good);box-shadow:none}
 .czbig{font-size:22px!important;font-weight:700!important;min-height:52px}.czdiff{font-weight:700;font-size:14px;color:var(--muted)}.czdiff.ok{color:var(--good)}.czdiff.bad{color:var(--bad)}
 .czgo{min-height:48px;margin-top:6px;font-size:15.5px}.czpre{background:var(--raise);border:1px dashed var(--line);border-radius:12px;padding:12px 14px;white-space:pre-line;font-size:13.5px;line-height:1.6}
-.btn.czwa{background:#1faa59!important;color:#fff!important;border:0!important;min-height:50px;font-size:15.5px;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:8px}.btn.czwa .li{width:20px;height:20px}.btn.czwa:hover{background:#178a48!important}
+.btn.czwa{background:#137a3e!important;color:#fff!important;border:0!important;min-height:50px;font-size:15.5px;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:8px}.btn.czwa .li{width:20px;height:20px}.btn.czwa:hover{background:#0f6532!important}
 .czrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}.czrow .btn{min-height:44px}
 .czbox #tipSplit .card{box-shadow:none!important;border:1px solid var(--line);margin-top:0!important;max-width:none!important}
 @media(max-width:760px){.czcard .kpis{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important}.czcard .kpi{padding:8px!important}.czcard .kpi span{font-size:11px}.czcard .kpi b{font-size:15px!important}}
@@ -1594,7 +1594,7 @@ body .btn.pdone *{pointer-events:none}
 .zzt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .zzk{border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:2px;color:#fff;min-width:0}
 .zzk small{font-size:12.5px;font-weight:700;opacity:.9}.zzk b{font-size:20px;font-weight:800;white-space:nowrap}.zzk span{font-size:12px;opacity:.85}
-.zzk.g{background:#2e9a5e}.zzk.b{background:#2f6f9f}.zzk.a{background:#c98a12}.zzk.p{background:#8a5a9e}
+.zzk.g{background:#237a4a}.zzk.b{background:#2f6f9f}.zzk.a{background:#9a6500}.zzk.p{background:#8a5a9e}
 @media(max-width:760px){.zzt{grid-template-columns:1fr 1fr}.zzk b{font-size:18px}}
 .zzf{padding:6px 18px 0!important;display:flex;flex-direction:column}
 .zzr{display:grid;grid-template-columns:220px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line);align-items:start}
@@ -3175,7 +3175,7 @@ function saveView(){if(VIEW0||!(!loginOn()||S.session))return;try{const v=JSON.s
 
 /* ---------- sell ---------- */
 function pname(p){return p.name+(p.variant?` · ${t(p.variant)}`:"")}
-function filtered(){const q=S.q.toLowerCase();const mc=S.mcat;return S.products.filter(p=>p.active!==false&&p.group!=="ingredient"&&(!mc||(mc==="g_top"?topNames().has(p.name):mc.startsWith("g_")?superOf(catOf(p))===mc:catOf(p)===mc))&&(!q||(p.name+" "+(p.variant||"")+" "+(p.category||"")).toLowerCase().includes(q))).sort((a,b)=>a.name.localeCompare(b.name)||(VRK[a.variant]||9)-(VRK[b.variant]||9)||(a.variant||"").localeCompare(b.variant||""))}
+function filtered(){const q=S.q.toLowerCase();const mc=S.mcat;return S.products.filter(p=>p.active!==false&&p.group!=="ingredient"&&(!mc||(mc==="g_top"?topNames().has(p.name):mc.startsWith("g_")?superOf(catOf(p))===mc:catOf(p)===mc))&&(!q||srchHit(p.name+" "+(p.variant||"")+" "+(p.category||""),q))).sort((a,b)=>a.name.localeCompare(b.name)||(VRK[a.variant]||9)-(VRK[b.variant]||9)||(a.variant||"").localeCompare(b.variant||""))}
 const VRK={Single:1,Double:2,Glass:3,Bottle:4};
 function cartTotals(){const sub=S.cart.reduce((a,l)=>a+l.qty*(l.price||0),0);const disc=Math.min(100,Math.max(0,+S.disc||0));return{sub,disc,total:Math.round(sub*(1-disc/100))}}
 function renderSell(){
@@ -3274,7 +3274,7 @@ async function saveReceipt(s){const dl=await claude.use("downloads");const doc=`
   if(!dl){toast(t("errSave"));return}try{await dl.save({filename:`receipt-${s.no}.html`,data:doc})}catch(e){if(e.code!=="declined")toast(t("errSave"))}}
 function recAll(){const OB=(typeof OUTBOX!=="undefined"?OUTBOX:[]).filter(x=>x.kind==="set"&&/^sales\//.test(x.path)&&x.data);const pend=new Map(OB.map(x=>[x.data.no,x]));const have=new Set((S.recent||[]).map(x=>x.no));const Q=OB.filter(x=>!have.has(x.data.no)).map(x=>({...x.data,_q:true,_err:x.err||""}));return [...Q,...(S.recent||[]).map(x=>pend.has(x.no)?{...x,_q:true,_err:pend.get(x.no).err||""}:x)].sort((a,b)=>(b.ts||0)-(a.ts||0))}
 function renderRec(){if(S.recView==="hist"&&S.admin)return renderHist();
-  const q=(S.recQ||"").toLowerCase();const L=recAll().filter(s=>!q||(s.no+" "+(s.table||"")+" "+tShow(s.table)+" "+s.items.map(i=>i.name).join(" ")).toLowerCase().includes(q));
+  const q=(S.recQ||"").toLowerCase();const L=recAll().filter(s=>!q||srchHit(s.no+" "+(s.table||"")+" "+tShow(s.table)+" "+s.items.map(i=>i.name).join(" "),q));
   const SEL=S.recSel;const allOn=SEL&&L.length&&L.every(x=>SEL.has(x.no));const nSel=SEL?L.filter(x=>SEL.has(x.no)).length:0;
   $("main").innerHTML=`${S.admin?recSegHTML():""}<div class="row rqrow" style="margin-bottom:12px;flex-wrap:nowrap;gap:8px"><input id="rq" type="search" placeholder="${t("search")}" value="${esc(S.recQ||"")}" style="flex:1 1 auto;min-width:0" aria-label="${t("search")}">${S.admin&&L.length&&!SEL?`<button class="btn ghost" id="rselOn" style="flex:none">${icoSvg("boxOn")} ${t("rs_select")}</button>`:""}</div>
   ${SEL?`<div class="selbar"><button class="selall" id="rselAll" aria-pressed="${!!allOn}">${icoSvg(allOn?"boxOn":"boxOff")}<span>${t("rs_all")} (${L.length})</span></button><span class="selcnt">${t("rs_sel")}: <b>${nSel}</b></span>
@@ -3393,7 +3393,7 @@ function openStdItems(mode){if(mode)S._siMode=mode;if(!S._siMode)S._siMode="wine
   const GL=g=>g.startsWith("wc_")?(WCOLN[g.slice(3)]||{})[lang]||g.slice(3):t(g);
   const GS=(W?Object.keys(WCOLN).map(c=>"wc_"+c):["g_drinks","g_food","g_ingredient","g_other"]).filter(g=>L.some(({p})=>GK(p)===g));if(W)L.sort((a,b)=>GS.indexOf(GK(a.p))-GS.indexOf(GK(b.p))||a.p.name.localeCompare(b.p.name));
   S._siView=W?"all":L.some(x=>st[x.p.id].sug)?"sug":"all";S._siG="";S._siQ="";
-  const vis=()=>{const q=(S._siQ||"").trim().toLowerCase();return L.filter(x=>(S._siView!=="sug"||st[x.p.id].sug||chg(x))&&(!S._siG||GK(x.p)===S._siG)&&(!q||(x.p.name+" "+(x.p.variant||"")+" "+st[x.p.id].name).toLowerCase().includes(q)))};
+  const vis=()=>{const q=(S._siQ||"").trim().toLowerCase();return L.filter(x=>(S._siView!=="sug"||st[x.p.id].sug||chg(x))&&(!S._siG||GK(x.p)===S._siG)&&(!q||srchHit(x.p.name+" "+(x.p.variant||"")+" "+st[x.p.id].name,q)))};
   const todo=()=>L.filter(x=>st[x.p.id].on&&chg(x));
   const draw=el=>{const box=el.querySelector(".wef");const nsug=L.filter(x=>st[x.p.id].sug).length;
    box.innerHTML=`<div class="seg simode"><button data-sim="wine" aria-pressed="${W}">${icoSvg("glass")} ${t("si_wines")} <span class="cnt">${stdWineList().length}</span></button><button data-sim="item" aria-pressed="${!W}">${icoSvg("receipt")} ${t("si_other")} <span class="cnt">${stdItemList().length}</span></button></div><p class="muted" style="margin:0 0 12px">${t(W?"si_helpw":"si_help2")}</p>
@@ -3430,7 +3430,7 @@ function recSegHTML(){const n=(S.trash||[]).length;return`<div class="seg recseg
 function wireRecSeg(){document.querySelectorAll("[data-rv]").forEach(b=>b.onclick=()=>{S.recView=b.dataset.rv;S.recSel=null;renderRec()})}
 const MON_S={hy:["հնվ","փտվ","մրտ","ապր","մյս","հնս","հլս","օգս","սեպ","հոկ","նոյ","դեկ"],ru:["янв","фев","мар","апр","мая","июн","июл","авг","сен","окт","ноя","дек"],en:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]};
 function rcWhen(ts){const d=new Date(ts||Date.now());return d.getDate()+" "+(MON_S[lang]||MON_S.en)[d.getMonth()]+" · "+pad(d.getHours())+":"+pad(d.getMinutes())}
-function renderHist(){const q=(S.recQ||"").toLowerCase();const L=(S.trash||[]).filter(s=>!q||(s.no+" "+(s.table||"")+" "+tShow(s.table)+" "+s.items.map(i=>i.name).join(" ")).toLowerCase().includes(q));
+function renderHist(){const q=(S.recQ||"").toLowerCase();const L=(S.trash||[]).filter(s=>!q||srchHit(s.no+" "+(s.table||"")+" "+tShow(s.table)+" "+s.items.map(i=>i.name).join(" "),q));
   const SEL=S.hsSel;const allOn=SEL&&L.length&&L.every(x=>SEL.has(x.no));const nSel=SEL?L.filter(x=>SEL.has(x.no)).length:0;
   $("main").innerHTML=`${recSegHTML()}<p class="muted" style="margin:-4px 0 12px;font-size:13.5px">${t("hs_note")}</p>
   <div class="row rqrow" style="margin-bottom:12px;flex-wrap:nowrap;gap:8px"><input id="rq" type="search" placeholder="${t("search")}" value="${esc(S.recQ||"")}" style="flex:1 1 auto;min-width:0" aria-label="${t("search")}">${L.length&&!SEL?`<button class="btn ghost" id="hselOn" style="flex:none">${icoSvg("boxOn")} ${t("rs_select")}</button>`:""}</div>
@@ -3528,7 +3528,7 @@ function renderStockList(){
   if(S.stockLow){S.stockF="low";S.stockLow=false}let F=S.stockF||"all";if(["wine","food"].includes(F))F=S.stockF="all";
   const isOut=p=>p.stock!=null&&p.stock<=0.0001;const noCost=p=>!S.costs[p.id]&&!(Array.isArray(p.recipe)&&p.recipe.length);
   const all=S.products.filter(p=>!(p.bottleId&&S.products.some(b=>b.id===p.bottleId)));const live=all.filter(p=>!isArch(p)),arch=all.filter(isArch);
-  const mq=p=>!q||(p.name+" "+(p.variant||"")+" "+(p.category||"")+" "+(p.supplier||"")).toLowerCase().includes(q);
+  const mq=p=>!q||srchHit(p.name+" "+(p.variant||"")+" "+(p.category||"")+" "+(p.supplier||""),q);
   const cnt={all:live.length,low:live.filter(p=>isLow(p)&&!isOut(p)).length,out:live.filter(isOut).length,exp:live.filter(p=>expDays(p)!=null&&expDays(p)<=5).length,nocost:live.filter(noCost).length,arch:arch.length};
   const fOk=p=>F==="low"?isLow(p)&&!isOut(p):F==="out"?isOut(p):F==="nocost"?noCost(p):F==="exp"?expDays(p)!=null&&expDays(p)<=5:true;
   const L=stSort((F==="arch"?arch:live).filter(fOk).filter(mq));const split=F==="all"&&!q;const inL=split?L.filter(p=>!isOut(p)):L,outL=split?L.filter(isOut):[];
@@ -3632,7 +3632,7 @@ function openStockPanel(id){try{document.body.classList.toggle("nocostp",!canCos
   const tr=$("sa_track");if(tr)tr.onclick=async()=>{try{await S.db.doc("products/"+id).update({stock:0});p.stock=0;openStockPanel(id)}catch(e){toast(errMsg(e))}};
   $("sa_x").onclick=closeStockPanel;{const rb=$("sa_ret");if(rb)rb.onclick=goRet}
   $("sa_more").onclick=()=>{closeStockPanel();openProdSheet(id)};
-  const save=async(goNext)=>{const up={},gup={};const pr=num("sa_p");
+  const save=async(goNext)=>{const up={},gup={};const pr=num("sa_p");if(pr!=null&&pr!==p.price&&pr>5e6&&S._bigOk!==pr){S._bigOk=pr;toast(L3(`Գինը ${money(pr)} է։ Ճի՞շտ է։ Սեղմեք կրկին՝ պահելու համար`,`Цена ${money(pr)}. Верно? Нажмите ещё раз, чтобы сохранить`,`Price is ${money(pr)}. Correct? Tap again to save`));return}
     if($("sa_p")&&pr!=null&&(pr!==p.price||p.variable)){up.price=Math.max(0,pr);up.variable=false}
     if($("sa_s")){const s=num("sa_s");if($("sa_sb")?Math.round((s??-1)*GPB())!==Math.round((p.stock??-1)*GPB()):s!==p.stock)up.stock=s}if($("sa_l")){const l=num("sa_l");if(l!==(p.low??null))up.low=l}
     if($("sa_a")){const ac=$("sa_a").checked;if(ac!==(p.active!==false))up.active=ac}
@@ -3710,7 +3710,7 @@ function openNewProduct(o={}){closeStockPanel();const el=saPanelEl();const f={ty
        const m=c&&pr?Math.round((1-c/pr)*100):null;if(ae!==o)o.value=m??"";o.className="samo "+mgCls(m);
        const ph=$("np_ph");if(ph)ph.textContent=f.pmode==="price"?L3("Ձեր գինը","Ваша цена","Your price"):f.pmode==="mg"?L3(`Մարժա ${f.mg}%-ով`,`По марже ${f.mg}%`,`From ${f.mg}% margin`):c?L3(`Ավտոմատ · ինչպես մյուսները (${tm}%)`,`Авто · как у других (${tm}%)`,`Auto · like others (${tm}%)`):L3("Գրեք ինքնարժեքը՝ գինը կհաշվի","Введите себестоимость — цена посчитается","Enter cost to suggest a price")}
      const gpi=$("np_gp");if(gpi){if(document.activeElement===gpi)f.gpMan=gpi.value!=="";if(!f.gpMan){const gv=pr?glassGuess(pr):"";if(String(n("np_gp")??"")!==String(gv))gpi.value=gv;f.gp=gv===""?"":String(gv)}const gh=$("np_gh");if(gh)gh.textContent=f.gpMan?L3("Ձեր գինը","Ваша цена","Your price"):L3("Ավտոմատ · կարող եք փոխել","Авто · можно менять","Auto · editable");gpi.placeholder=pr?glassGuess(pr):"";const gp=n("np_gp")||(pr?glassGuess(pr):null);const gc=c?Math.round(c/GPB()):null;$("np_gc").textContent=gc?money(gc):"—";const gm=gc&&gp?Math.round((1-gc/gp)*100):null;const go=$("np_gm");go.textContent=gm!=null?gm+"%":"—";go.className="samo "+mgCls(gm)}
-     const q=($("np_n").value||"").trim().toLowerCase();const D=q.length>=3?S.products.filter(p=>!p.bottleId&&p.name.toLowerCase().includes(q)).slice(0,3):[];
+     const q=($("np_n").value||"").trim().toLowerCase();const D=q.length>=3?S.products.filter(p=>!p.bottleId&&srchHit(p.name,q)).slice(0,3):[];
      $("np_dup").innerHTML=D.length?`<span>${t("np_exists")}:</span>${D.map(p=>`<button type="button" class="linkb" data-npopen="${esc(p.id)}">${esc(p.name)}${p.variant?" · "+esc(t(p.variant)):""}${isArch(p)?" ("+t("sa_arch")+")":""}</button>`).join("")}`:"";
      $("np_dup").querySelectorAll("[data-npopen]").forEach(b=>b.onclick=()=>{S._np=null;openStockPanel(b.dataset.npopen)})};
    calc();el.querySelectorAll("input,select").forEach(i=>i.addEventListener("input",calc));
@@ -3720,6 +3720,8 @@ function openNewProduct(o={}){closeStockPanel();const el=saPanelEl();const f={ty
    el.querySelectorAll("[data-sst]").forEach(b=>b.onclick=()=>{const i=$("sa_"+b.dataset.sst);i.value=Math.max(0,Math.round(((+i.value||0)+(+b.dataset.d))*1e4)/1e4)});
    $("sa_x").onclick=$("np_cancel").onclick=()=>{keep();closeStockPanel()};
    const save=async(again)=>{keep();const name=(f.name||"").trim();if(!name){$("np_n").focus();return}const ty=f.type,isW=ty==="wine";
+     {const nk=normName(name);const dx=S.products.find(p=>!p.bottleId&&!isArch(p)&&normName(p.name)===nk&&(isW||(p.variant||"")===(f.unit||"")));if(dx&&f._dupOk!==nk){f._dupOk=nk;toast(L3("Այս անունով ապրանք արդեն կա։ Սեղմեք կրկին՝ միևնույն է ստեղծելու համար","Товар с таким названием уже есть. Нажмите ещё раз, чтобы всё равно создать","A product with this name already exists. Tap again to create it anyway"));$("np_n").focus();return}
+      const pv=+f.price||0;if(pv>5e6&&f._bigOk!==pv){f._bigOk=pv;toast(L3(`Գինը ${money(pv)} է։ Ճի՞շտ է։ Սեղմեք կրկին՝ պահելու համար`,`Цена ${money(pv)}. Верно? Нажмите ещё раз, чтобы сохранить`,`Price is ${money(pv)}. Correct? Tap again to save`));return}}
      const id="p"+Date.now().toString(36);const cat=isW?(NP_COLORS.find(c=>c[0]===f.color)||NP_COLORS[0])[1]:(f.cat||"").trim()||(ty==="ingredient"?"INGREDIENT":ty==="souv"?"SOUVENIR":"");
      const price=ty==="ingredient"?0:+f.price||0;const doc={id,name,variant:isW?"Bottle":f.unit,group:ty==="souv"?"other":ty,category:ty==="souv"&&!/SOUVENIR|HANDMADE/i.test(cat)?"SOUVENIR "+cat:cat,price,variable:ty!=="ingredient"&&!f.price,stock:f.track?(+f.stock||0):null,low:f.track&&f.low!==""&&f.low!=null?+f.low:null,active:true,...(f.sup?{supplier:f.sup}:{})};
      try{await S.db.doc("products/"+id).set(doc);
@@ -3785,7 +3787,7 @@ async function renderExp(){
   $("ex_box").ontoggle=()=>{S.exOpen=$("ex_box").open};
   m.querySelectorAll("[data-excons]").forEach(b=>b.onclick=()=>{$("ex_c").value="e_cons";const n=$("ex_n");const v=dnC(b.dataset.excons);n.value=n.value.trim()?n.value.replace(/[,\s]+$/,"")+", "+v:v;b.setAttribute("aria-pressed","true");$("ex_a").focus()});
   const exShift=d=>{S.expMonth=monthKey(new Date(y,mo-1+d,1));renderExp()};$("ex_prev").onclick=()=>exShift(-1);$("ex_next").onclick=()=>exShift(1);
-  $("ex_add").onclick=async()=>{const amt=+$("ex_a").value;if(!amt)return;$("ex_add").disabled=true;
+  $("ex_add").onclick=async()=>{const amt=+$("ex_a").value;if(!(amt>0)){toast(L3("Գրեք 0-ից մեծ գումար","Введите сумму больше 0","Enter an amount above 0"));$("ex_a").focus();return}$("ex_add").disabled=true;
     try{await S.db.collection("expenses").add({date:$("ex_d").value,cat:$("ex_c").value,amount:amt,supplier:$("ex_s").value.trim(),note:$("ex_n").value.trim(),by:S.uid||"",ts:Date.now()});toast(t("saved"));renderExp()}catch(e){toast(errMsg(e));$("ex_add").disabled=false}};
   const L=await expRange(a,b);
   $("ex_bills").innerHTML=billsHTML(L,y,mo);wireBills(y,mo);
@@ -3934,7 +3936,8 @@ async function stLoad(){const [y,mo]=S.staffMonth.split("-").map(Number);const a
   D.shifts=Object.values(map);
   D.rows=S.staff.map(s=>{const p=D.pay[s.id]||{};const sh=D.shifts.filter(x=>x.staffId===s.id);const hrs=Math.round(sh.reduce((a,x)=>a+(+x.hours||0),0)*10)/10;
     const wk=weeklyCount(p,y,mo);const earned=(p.type==="hourly"?Math.round(hrs*(p.rate||0)):p.type==="pershift"?sh.length*(p.rate||0):p.type==="monthly"?(p.rate||0):0)+wk*((p.weekly&&+p.weekly.amount)||0);const paid=D.pays.filter(x=>x.staffId===s.id).reduce((a,x)=>a+(+x.amount||0),0);
-    return{s,p,sh,n:sh.length,hrs,earned,paid,owed:earned-paid,wk,tips:D.tipsBy[s.id]||0,unpaid:!p.type||!+p.rate}});
+    let sofar=null;if(p.type==="monthly"&&+p.rate){const dim=new Date(y,mo,0).getDate(),now=new Date();const dd=now.getFullYear()*12+now.getMonth()<y*12+mo-1?0:now.getFullYear()===y&&now.getMonth()===mo-1?now.getDate():dim;if(dd<dim)sofar=Math.round(p.rate*dd/dim)}
+    return{s,p,sh,n:sh.length,hrs,earned,paid,owed:earned-paid,wk,sofar,tips:D.tipsBy[s.id]||0,unpaid:!p.type||!+p.rate}});
   const rk=r=>r.s.active===false?3:r.unpaid?2:r.p.type==="monthly"?1:0;D.rows.sort((x,y)=>rk(x)-rk(y)||y.n-x.n||String(x.s.name).localeCompare(String(y.s.name),"hy"));
   return D}
 function dayFull(d){return(L3(["կիրակի","երկուշաբթի","երեքշաբթի","չորեքշաբթի","հինգշաբթի","ուրբաթ","շաբաթ"],["воскресенье","понедельник","вторник","среда","четверг","пятница","суббота"],["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"]))[+d||0]}
@@ -3951,7 +3954,7 @@ async function renderStaff(){const m=$("main");const D=S._stD=await stLoad();if(
      <span class="av" style="background:${avColor(r.s.id)}">${avIn(r.s.id,initials(dn(r.s.name)))}</span>
      <span class="stnm"><b>${esc(dn(r.s.name))}${r.s.pinHash?"":` <small class="pill w">${t("st_nopin")}</small>`}${r.s.active===false?` <small class="pill">${t("st_inactive")}</small>`:""}</b><small>${stRoleTxt(r)}</small></span>
      <span class="stsh">${r.p.type==="monthly"||r.unpaid?`<small class="muted">${r.p.type==="monthly"?t("st_monthly"):""}</small>`:`<b class="num">${r.n}</b> <small class="muted">${t("st_shifts")}${r.hrs?" · "+r.hrs+" "+t("hr"):""}</small>`}</span>
-     <span class="stow">${r.unpaid?`<small class="muted">${owner?t("st_owner"):t("st_norate")}</small>`:`${!r.earned&&!r.paid?`<small class="muted">${t("st_none")}</small>`:`<span class="stowl">${done?`<b class="ok">✓ ${t("st_paidall")}</b>`:`<b class="num ${r.owed>0?"bad":""}">${money(r.owed)}</b>`}<small class="muted">${t("paid")} ${money(r.paid)} / ${money(r.earned)}</small></span>${r.earned>0?`<span class="smbar"><i style="width:${pct}%"></i></span>`:""}`}`}</span>
+     <span class="stow">${r.unpaid?`<small class="muted">${owner?t("st_owner"):t("st_norate")}</small>`:`${!r.earned&&!r.paid?`<small class="muted">${t("st_none")}</small>`:`<span class="stowl">${done?`<b class="ok">✓ ${t("st_paidall")}</b>`:`<b class="num ${r.owed>0?"bad":""}">${money(r.owed)}</b>`}<small class="muted">${t("paid")} ${money(r.paid)} / ${money(r.earned)}${r.sofar!=null?` · ${L3("այսօր","на сегодня","so far")} ${money(r.sofar)}`:""}</small></span>${r.earned>0?`<span class="smbar"><i style="width:${pct}%"></i></span>`:""}`}`}</span>
      <span class="stgo">${!r.unpaid&&r.owed>0?`<button class="btn sm" data-stpay="${esc(r.s.id)}">${t("st_pay")}</button>`:""}</span></div>`};
   m.innerHTML=`<div class="sttop"><h2 style="margin:0">${t("t_staff")}</h2><div class="fbox exm2"><button class="arr" id="st_prev" aria-label="‹"><svg class="ico" viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></svg></button><span class="lab">${MONF[lang][D.mo-1]} ${D.y}</span><button class="arr" id="st_next" aria-label="›"><svg class="ico" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></svg></button></div><button class="btn primary" id="st_add">+ ${t("st_new")}</button></div>
    ${ban}
@@ -4002,7 +4005,7 @@ function openStaffPanel(id,tab){const D=S._stD;if(!D)return;const r=id?D.rows.fi
   if(tab==="sh")el.querySelectorAll("[data-cal]").forEach(b=>b.onclick=async()=>{const k=b.dataset.cal;const x=r.sh.find(z=>z.date===k);
     if(x&&x.reg){toast(t("st_regdayh"));return}b.disabled=true;
     try{if(x){await S.db.doc("shifts/"+x.id).delete();toast(t("st_shoff"))}else{await S.db.collection("shifts").add({staffId:id,date:k,hours:shiftHours()});toast(t("st_shon"))}await reload()}catch(e){b.disabled=false;toast(errMsg(e))}});
-  if(tab==="pay"){$("py_add").onclick=async()=>{const a=+$("py_a").value;if(!a){$("py_a").focus();return}$("py_add").disabled=true;try{await S.db.collection("payments").add({staffId:id,date:$("py_d").value||dayKey(new Date()),amount:a,note:$("py_n").value.trim()});toast(t("saved"));await reload()}catch(e){$("py_add").disabled=false;toast(errMsg(e))}};
+  if(tab==="pay"){const pyL=()=>{const v=+$("py_a").value;$("py_add").textContent=v>0?`${t("st_pay")} ${money(v)}`:t("st_pay")};$("py_a").addEventListener("input",pyL);pyL();$("py_add").onclick=async()=>{const a=+$("py_a").value;if(!(a>0)){toast(L3("Գրեք 0-ից մեծ գումար","Введите сумму больше 0","Enter an amount above 0"));$("py_a").focus();return}$("py_add").disabled=true;try{await S.db.collection("payments").add({staffId:id,date:$("py_d").value||dayKey(new Date()),amount:a,note:$("py_n").value.trim()});toast(t("saved"));await reload()}catch(e){$("py_add").disabled=false;toast(errMsg(e))}};
     el.querySelectorAll("[data-pydel]").forEach(b=>b.onclick=async()=>{const pid=b.dataset.pydel;const doc=D.pays.find(x=>x.id===pid);try{await S.db.doc("payments/"+pid).delete();await reload();
       toastAct(t("st_paydel"),t("restore"),async()=>{const {id:_i,...rest}=doc;await S.db.doc("payments/"+pid).set(rest);renderStaff()})}catch(e){toast(errMsg(e))}})}
   if(tab==="info"){el.querySelectorAll("[data-pt]").forEach(b=>b.onclick=()=>{$("sf_t").value=b.dataset.pt;el.querySelectorAll("[data-pt]").forEach(z=>z.classList.toggle("on",z===b))});
@@ -4019,7 +4022,7 @@ function openStaffPanel(id,tab){const D=S._stD;if(!D)return;const r=id?D.rows.fi
       try{await S.db.doc("staff/"+sid).set({id:sid,name:n,role:$("sf_r").value.trim(),phone:$("sf_ph").value.trim(),email:normEmails($("sf_em").value),level:$("sf_lv").value,active:act,...pinPart});const wa=+$("sf_wa").value||0;await S.db.doc("pay/"+sid).set({type:$("sf_t").value,rate:+$("sf_rate").value||0,...(wa>0?{weekly:{amount:wa,label:$("sf_wl").value.trim().slice(0,30),day:+$("sf_wd").value}}:{})});toast(t("saved"));S.stSel=sid;S.stTab=null;S._allowSync=0;syncAllow(true);
         if(!S.staff.some(x=>x.id===sid))S.staff.push({id:sid,name:n});await renderStaff();openStaffPanel(sid)}catch(e){toast(errMsg(e))}};
     if(isNew)setTimeout(()=>{const f=$("sf_n");if(f)f.focus()},30)}}
-function stSum(r){return`<div class="smsum"><div><span>${r.p.type==="pershift"?`${t("earned")} <small class="muted">${r.n} × ${money(r.p.rate||0)}</small>`:r.p.type==="hourly"?`${t("earned")} <small class="muted">${r.hrs} ${t("hr")} × ${money(r.p.rate||0)}</small>`:t("earned")}</span><b class="num">${money(r.earned)}</b></div><div><span>${t("paid")}</span><b class="num">${money(r.paid)}</b></div><div class="sm-tot"><span>${r.owed<0?t("st_advance"):t("owed")}</span><b class="num ${r.owed>0?"bad":r.earned>0?"ok":""}">${money(Math.abs(r.owed))}</b></div>${r.tips?`<div class="sm-tip"><span>${t("tipsK")}</span><b class="num">${money(r.tips)}</b></div>`:""}</div>`}
+function stSum(r){return`<div class="smsum"><div><span>${r.p.type==="pershift"?`${t("earned")} <small class="muted">${r.n} × ${money(r.p.rate||0)}</small>`:r.p.type==="hourly"?`${t("earned")} <small class="muted">${r.hrs} ${t("hr")} × ${money(r.p.rate||0)}</small>`:t("earned")}</span><b class="num">${money(r.earned)}</b></div>${r.sofar!=null?`<div><span class="muted">${L3("Այսօրվա դրությամբ (աշխատած օրերով)","На сегодня (по отработанным дням)","So far (by days worked)")}</span><b class="num muted">${money(r.sofar)}</b></div>`:""}<div><span>${t("paid")}</span><b class="num">${money(r.paid)}</b></div><div class="sm-tot"><span>${r.owed<0?t("st_advance"):t("owed")}</span><b class="num ${r.owed>0?"bad":r.earned>0?"ok":""}">${money(Math.abs(r.owed))}</b></div>${r.tips?`<div class="sm-tip"><span>${t("tipsK")}</span><b class="num">${money(r.tips)}</b></div>`:""}</div>`}
 
 Object.assign(T,{st_remove:{hy:"Հեռացնել",ru:"Удалить",en:"Remove"},st_remove2:{hy:"Հաստատել հեռացումը",ru:"Подтвердить удаление",en:"Confirm removal"},st_removed:{hy:"{n}-ը հեռացվեց. Google մուտքը փակվեց",ru:"{n} удалён(а) — вход через Google закрыт",en:"{n} removed — Google sign-in closed"},st_email:{hy:"Էլ. փոստ (Google մուտք)",ru:"Email (вход через Google)",en:"Email (Google sign-in)"},st_emailh:{hy:"Այս Gmail-ով մտնելիս ծրագիրը ինքը կճանաչի աշխատակցին՝ առանց PIN-ի։ Մի քանիսը՝ ստորակետով։",ru:"При входе с этим Gmail программа сама узнает сотрудника — без PIN. Несколько — через запятую.",en:"Signing in with this Gmail opens this person’s session automatically — no PIN. Several: comma-separated."},st_today:{hy:"Այսօրվա հերթափոխ",ru:"Сегодняшняя смена",en:"Today’s shift"},st_nobody:{hy:"Բարմենը նշված չէ",ru:"Бармен не указан",en:"No bartender set"},st_opened:{hy:"բացվել է",ru:"открыта в",en:"opened"},st_closed:{hy:"Հերթափոխը դեռ բաց չէ",ru:"Смена ещё не открыта",en:"No shift open yet"},
  st_new:{hy:"Աշխատակից",ru:"Сотрудник",en:"Staff member"},st_nopin:{hy:"PIN չկա",ru:"нет PIN",en:"no PIN"},st_inactive:{hy:"ոչ ակտիվ",ru:"неактивен",en:"inactive"},st_shifts:{hy:"հերթափոխ",ru:"смен",en:"shifts"},
@@ -4230,7 +4233,7 @@ function renderLearn(){const m=$("main");const G=lnGuide();const ED=!!S.lnEdit&&
       return`<article class="card lncard${out?" out":""}"><div class="lnch"><i class="lndot" style="background:${WCOL[w.c]||"#999"}"></i><h3>${wNameH(p)}</h3>${ED?`<button class="iac" data-lnpdel="${esc(p.id)}" aria-label="${t("del")}">${TRASH}</button>`:""}</div><small class="muted">${esc([w.g,w.r].filter(Boolean).join(" · "))}</small>
        ${ED?`<textarea data-lnpn="${esc(p.id)}" rows="3">${esc(lnL(x.note)||lnL(w.n))}</textarea>`:`<p>${esc(lnL(x.note)||lnL(w.n))}</p>`}<div class="lnprice">${esc(price)}${out?` <span class="pill out">${t("outStock")}</span>`:p.stock!=null?` <span class="muted">· ${fmtBottles(p.stock)} ${t("sa_btl")}</span>`:""}</div></article>`}).join("")}</div>
      ${ED?`<div class="lnedrow" style="margin-top:12px">${lnPicker("__pick")}</div>`:""}`}
-  else if(sec==="wines"){const W=lnWines();const q=(S.lnQ||"").toLowerCase();const L=W.filter(p=>!q||p.name.toLowerCase().includes(q)).sort((a,b)=>WI_COL.indexOf(wiOf(a).c)-WI_COL.indexOf(wiOf(b).c)||a.name.localeCompare(b.name));
+  else if(sec==="wines"){const W=lnWines();const q=(S.lnQ||"").toLowerCase();const L=W.filter(p=>!q||srchHit(p.name,q)).sort((a,b)=>WI_COL.indexOf(wiOf(a).c)-WI_COL.indexOf(wiOf(b).c)||a.name.localeCompare(b.name));
     const by={};L.forEach(p=>{const c=wiOf(p).c;(by[c]=by[c]||[]).push(p)});
     body=`<div class="lntools"><input id="ln_q" placeholder="${t("ln_search")}" value="${esc(S.lnQ||"")}">${can?`<button class="btn primary" id="ln_new">+ ${t("ln_newwine")}</button>`:""}</div><p class="muted" style="margin:0 0 10px;font-size:13px">${t("ln_winesh")}</p>${false?(()=>{const miss=lnMissing();return`<div class="lnaibar">${miss.length?`<span>✦ ${t("ln_aimiss").replace("{n}",miss.length)}</span><button class="btn sm primary" id="ln_aiall">${S._aiRun?t("ln_aistop"):t("ln_aiall")}</button>`:`<span class="muted">✓ ${t("ln_aiok")}</span>`}<small class="muted" id="ln_aip">${S._aiRun?S._aiRun.msg:""}</small></div>`})():""}
      ${Object.entries(by).map(([c,ps])=>`<h3 class="lnh"><i class="lndot" style="background:${WCOL[c]||"#999"}"></i>${esc(t("ln_c_"+c.replace(/[^A-Za-z]/g,"")))} <small class="muted">${ps.length}</small></h3><div class="card lnlist">${ps.map(p=>{const cs=lnCats(p);const w=wiOf(p);const g=lnGlass(p);const miss=!WINEINFO[p.id]&&!p.wi;
@@ -5021,7 +5024,7 @@ function stockable(p){return p.active!==false&&!p.bottleId}
 function opPick(listId,onPick,filter){
   const box=$(listId);const inp=box.querySelector("input");const res=box.querySelector(".opres");
   const draw=()=>{const q=inp.value.trim().toLowerCase();if(!q){res.innerHTML="";return}
-    const L=S.products.filter(p=>p.active!==false&&(!filter||filter(p))&&(p.name+" "+(p.variant||"")).toLowerCase().includes(q)).slice(0,12);
+    const L=S.products.filter(p=>p.active!==false&&(!filter||filter(p))&&srchHit(p.name+" "+(p.variant||""),q)).slice(0,12);
     res.innerHTML=L.map(p=>`<button class="opitem" data-pick="${esc(p.id)}"><span>${esc(pname(p))}</span>${stockPill(p)}</button>`).join("")||`<div class="muted" style="padding:8px">${t("noMatch")}</div>`};
   inp.oninput=draw;res.onclick=e=>{const b=e.target.closest("[data-pick]");if(!b)return;onPick(prodOf(b.dataset.pick));inp.value="";res.innerHTML="";inp.focus()};
 }
@@ -5102,7 +5105,7 @@ function renderWriteoff(){
 function renderCount(){
   if(!S._countPhoneSave){renderCountPhone();return}
   const op=S.op=S.op&&S.op.type==="count"?S.op:{type:"count",counts:{},group:"wine",q:""};
-  const L=S.products.filter(p=>stockable(p)&&p.stock!=null&&(op.group==="all"||p.group===op.group)&&(!op.q||(p.name+" "+(p.variant||"")).toLowerCase().includes(op.q.toLowerCase()))).sort((a,b)=>a.name.localeCompare(b.name));
+  const L=S.products.filter(p=>stockable(p)&&p.stock!=null&&(op.group==="all"||p.group===op.group)&&(!op.q||srchHit(p.name+" "+(p.variant||""),op.q))).sort((a,b)=>a.name.localeCompare(b.name));
   const isSet=id=>op.counts[id]!==""&&op.counts[id]!=null;const nAll=L.length,nDone=L.filter(p=>isSet(p.id)).length;const LV=op.todo?L.filter(p=>!isSet(p.id)):L;
   const entered=Object.entries(op.counts).filter(([,v])=>v!==""&&v!=null);
   let dq=0,dv=0;entered.forEach(([id,v])=>{const p=prodOf(id);if(!p)return;const d=+v-(p.stock||0);dq+=d;dv+=d*(S.costs[id]||0)});
@@ -5502,7 +5505,7 @@ function wireSup(){if(!$("su_save"))return;const L=S._supEdit;const keep=()=>{do
   $("su_save").onclick=async()=>{keep();const clean=L.map(x=>({...x,id:x.id||"su"+Date.now().toString(36)+Math.random().toString(36).slice(2,5),name:String(x.name||"").trim(),person:String(x.person||"").trim(),phone:String(x.phone||"").trim(),email:String(x.email||"").trim(),brands:String(x.brands||"").trim(),lang:x.lang||""})).filter(x=>x.name);
     try{S.settings={...S.settings,suppliers:clean,ordLegal:$("su_legal").value.trim()||ORD_DEF.legal,taxId:$("su_tax").value.trim()||S.settings.taxId||"",ordAddr:$("su_addr").value.trim()||ORD_DEF.addr,ordRecv:$("su_recv").value.trim()||ORD_DEF.recv};await S.db.doc("settings/main").set(S.settings);try{await ctStore({suppliers:clean})}catch(e){}S._supEdit=null;toast(t("saved"))}catch(e){toast(errMsg(e))}}}
 function m0AddCards(){const st=S.settings;$("setExtra").innerHTML=`<div class="card" style="max-width:640px;margin-top:16px;display:flex;flex-direction:column;gap:12px"><h3 style="margin:0">${t("s_login")}</h3>
-   <label class="row" style="gap:8px;align-items:center"><input type="checkbox" id="lg_on"${st.pinLogin?" checked":""}> ${t("s_loginOn")}</label>
+   <label class="row" style="gap:8px;align-items:center"><input type="checkbox" id="lg_on"${st.pinLogin?" checked":""}> ${t("s_loginOn")}</label><small id="lg_warn" style="display:block;color:var(--warn);margin:4px 0 8px;line-height:1.4"${st.pinLogin?" hidden":""}>⚠ ${L3("Անջատված է. այս սարքով մտած բոլորն ունեն տիրոջ իրավունքներ (կարգավորումներ, աշխատավարձեր, ջնջում)։ Բարմենների սահմանափակումներն աշխատում են միայն միացված դեպքում։","Выключено: все на этом устройстве имеют права владельца (настройки, зарплаты, удаление). Ограничения барменов работают только когда включено.","Off: everyone on this device has owner rights (settings, wages, deleting). Bartender limits only apply when this is on.")}</small>
    <p class="muted" style="margin:0;font-size:13px">${t("s_loginHelp")}</p>
    <div class="row"><label class="f" style="width:170px">${t("s_ownerPin")}<input id="lg_op" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]*" placeholder="${S.sec&&S.sec.ownerPinHash?"••••  ("+t("pinKeep")+")":"————"}"></label>
    <label class="f" style="flex:1 1 200px">${t("s_autoLock")}<input id="lg_al" type="number" inputmode="numeric" min="0" max="240" value="${+st.autoLock||0}" style="max-width:120px"></label></div>
@@ -5529,7 +5532,7 @@ function setSecHTML(k){const st=S.settings;const sv=`<div class="setsv"><button 
      <div class="tplft"><button type="button" class="btn ghost" id="su_tpreset">${t("tp_reset")}</button></div>
      <div class="muted" style="font-size:12.5px;margin-top:4px">${t("su_preview")}</div><pre class="supre" id="su_tpv"></pre></div>${sv}`}
   if(k==="pin"){const ppl=S.staff.filter(x=>x.active!==false);const prow=x=>`<div class="pinrow"><span class="av" style="background:${avColor(x.id)}">${avIn(x.id,initials(dn(x.name)))}</span><span class="ctm"><b>${esc(dn(x.name))}</b><small class="muted">${esc(dnRole(x.role))}</small></span>${x.pinHash?`<span class="pinok" title="PIN">${icoSvg("ok")}</span>`:""}<input class="pinin" data-pin="${esc(x.id)}" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]*" placeholder="${x.pinHash?t("pg_new"):"————"}" aria-label="PIN"></div>`;
-   return`<label class="row swl"><input type="checkbox" id="lg_on"${st.pinLogin?" checked":""}> ${t("s_loginOn")}</label>
+   return`<label class="row swl"><input type="checkbox" id="lg_on"${st.pinLogin?" checked":""}> ${t("s_loginOn")}</label><small id="lg_warn" style="display:block;color:var(--warn);margin:4px 0 8px;line-height:1.4"${st.pinLogin?" hidden":""}>⚠ ${L3("Անջատված է. այս սարքով մտած բոլորն ունեն տիրոջ իրավունքներ (կարգավորումներ, աշխատավարձեր, ջնջում)։ Բարմենների սահմանափակումներն աշխատում են միայն միացված դեպքում։","Выключено: все на этом устройстве имеют права владельца (настройки, зарплаты, удаление). Ограничения барменов работают только когда включено.","Off: everyone on this device has owner rights (settings, wages, deleting). Bartender limits only apply when this is on.")}</small>
     <h4 class="pgh">${t("pg_mgr")}</h4>${ppl.filter(x=>x.level==="manager").map(prow).join("")||`<small class="muted">—</small>`}<h4 class="pgh">${t("pg_team")}</h4>${ppl.filter(x=>x.level!=="manager").map(prow).join("")||`<small class="muted">—</small>`}<small class="muted">${t("pg_help")}</small><h4 class="pgh">${t("pg_more")}</h4>
     <div class="row"><label class="f" style="width:170px">${t("s_ownerPin")}<input id="lg_op" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]*" placeholder="${S.sec&&S.sec.ownerPinHash?"••••  ("+t("pinKeep")+")":"————"}"></label><label class="f" style="flex:1 1 200px">${t("s_autoLock")}<input id="lg_al" type="number" inputmode="numeric" min="0" max="240" value="${+st.autoLock||0}" style="max-width:120px"></label></div>${sv}`;}
   return""}
@@ -6173,7 +6176,7 @@ function railFoot(){return`<div class="railfoot"><div class="rf"><span>${t("pl_t
   <div class="rf"><span>${t("th_theme")}</span><div class="seg">${["light","dark"].map(k=>`<button data-theme-set="${k}" aria-pressed="${THEME===k}"><svg class="ico" viewBox="0 0 24 24">${TH_ICONS[k]}</svg>${t("th_"+k)}</button>`).join("")}</div></div></div>${S.session&&loginOn()?"":acctOutHTML()}`}
 /* receipts as a list on phones */
 function recListHTML(L,SEL){let last="";return`<div class="plist">${L.map(s=>{const d=s.day||dayKey(new Date(s.ts));const head=d!==last?`<div class="pday"><span>${longDay(d)}</span><b class="num">${money(L.filter(x=>(x.day||dayKey(new Date(x.ts)))===d&&x.status!=="void").reduce((a,x)=>a+(+x.total||0),0))}</b></div>`:"";last=d;const tm=fmtDT(s.ts).slice(11);const n=s.items.reduce((a,i)=>a+i.qty,0);
-  return`${head}<button class="prow${SEL&&SEL.has(s.no)?" rsel":""}" data-rcpt="${esc(s.no)}">${SEL?`<span class="ck">${icoSvg(SEL.has(s.no)?"boxOn":"boxOff")}</span>`:`<span class="pic ${s.status==="void"?"bad":""}">${s.status==="void"?"✕":ico("rec")}</span>`}<span class="pm"><span class="pt">${s.table?esc(tShow(s.table)):"#"+esc(String(s.no).slice(-6))}</span><small class="muted">${tm} · ${n} ${t("ps_items")} · ${payLabel(s)}${s.tip?` · ${t("tip")} ${money(s.tip)}`:""}</small></span><span class="pr2"><b class="num${s.status==="void"?" strike":""}">${money(s.total)}</b>${s._q?`<small class="pill rq${s._err?" err":""}">${s._err?"⚠ "+t("rq_errS"):"⟳ "+t("rq_waitS")}</small>`:s.status==="void"?`<small class="pill void">${t("voided")}</small>`:""}</span></button>`}).join("")}</div>`}
+  return`${head}<button class="prow${SEL&&SEL.has(s.no)?" rsel":""}" data-rcpt="${esc(s.no)}">${SEL?`<span class="ck">${icoSvg(SEL.has(s.no)?"boxOn":"boxOff")}</span>`:`<span class="pic ${s.status==="void"?"bad":""}">${s.status==="void"?"✕":ico("rec")}</span>`}<span class="pm"><span class="pt">${s.table?esc(tShow(s.table)):(s.no!=null&&s.no!==""?"#"+esc(String(s.no).slice(-6)):"—")}</span><small class="muted">${tm} · ${n} ${t("ps_items")} · ${payLabel(s)}${s.tip?` · ${t("tip")} ${money(s.tip)}`:""}</small></span><span class="pr2"><b class="num${s.status==="void"?" strike":""}">${money(s.total)}</b>${s._q?`<small class="pill rq${s._err?" err":""}">${s._err?"⚠ "+t("rq_errS"):"⟳ "+t("rq_waitS")}</small>`:s.status==="void"?`<small class="pill void">${t("voided")}</small>`:""}</span></button>`}).join("")}</div>`}
 /* stock as a list on phones, tap to edit (owner) */
 /* phone stock row: open bottle = small glass by the name + one muted line; stock stacked on the right; prices only when sorting by price/margin */
 const ROW_GL='<svg class="rgl" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10l-1 7a4 4 0 0 1-8 0z"/><path d="M12 14v7M8.5 21h7"/></svg>';
@@ -6319,6 +6322,7 @@ Object.assign(T,{
 async function pinHash(pin,salt){const d=new TextEncoder().encode(salt+":"+pin);const h=await crypto.subtle.digest("SHA-256",d);return[...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,"0")).join("")}
 const newSalt=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36);
 function loginOn(){return !!S.settings.pinLogin}
+document.addEventListener("change",e=>{if(e.target&&e.target.id==="lg_on"){const w=document.getElementById("lg_warn");if(w)w.hidden=e.target.checked}});
 function loadSess(){try{return JSON.parse(localStorage.getItem("incheve-bo-session")||"null")}catch(e){return null}}
 function saveSess(v){try{v?localStorage.setItem("incheve-bo-session",JSON.stringify(v)):localStorage.removeItem("incheve-bo-session")}catch(e){}}
 function applySession(){const se=S.session;const bz=boundStaff();
@@ -6971,6 +6975,10 @@ function dsStat(D,st2,ic){const v=window.DSS||"C";if(!st2.length)return"";
 const RU_F=/^(Гоар|Анаит|Ашхен|Сатеник|Астхик|Шушан|Мариам|Кнарик|Асмик|Сирануш|Нвард|Арусяк|Тагуи|Тамар|Лилит|Эрмине|Нуне|Ануш|Рузан|Гоарик|Жасмин|Эстер|Кармен|Ирен|Нелли|Элен|Мэри)$/i;
 const ruDat=f=>{if(!f||RU_F.test(f))return f;if(/ия$/.test(f))return f.slice(0,-1)+"и";if(/[ая]$/.test(f))return f.slice(0,-1)+"е";if(/й$/.test(f))return f.slice(0,-1)+"ю";if(/ь$/.test(f))return f.slice(0,-1)+"ю";if(/[бвгджзклмнпрстфхцчшщ]$/i.test(f))return f+"у";return f};
 const hyDat=f=>f+(/[աեէըիոօ]$|ու$/.test(f)?"յին":"ին");
+function normName(x){return String(x||"").toLowerCase().replace(/\s+/g," ").trim()}
+const HYL={"ա":"a","բ":"b","գ":"g","դ":"d","ե":"e","զ":"z","է":"e","ը":"y","թ":"t","ժ":"zh","ի":"i","լ":"l","խ":"kh","ծ":"ts","կ":"k","հ":"h","ձ":"dz","ղ":"gh","ճ":"ch","մ":"m","յ":"y","ն":"n","շ":"sh","ո":"o","չ":"ch","պ":"p","ջ":"j","ռ":"r","ս":"s","վ":"v","տ":"t","ր":"r","ց":"ts","ւ":"v","փ":"p","ք":"k","և":"ev","օ":"o","ֆ":"f"};
+function hyLat(x){return normName(x).replace(/ու/g,"u").replace(/./g,c=>HYL[c]??c).replace(/x/g,"kh").replace(/c(?!h)/g,"ts").replace(/w/g,"v").replace(/q/g,"k")}
+function srchHit(hay,q){const h=normName(hay),n=normName(q);if(!n||h.includes(n))return true;return hyLat(h).includes(hyLat(n))}
 function L3(hy,ru,en){return lang==="ru"?ru:lang==="en"?en:hy}const CLN=()=>lang==="hy"?"՝ ":": ";const XFP=()=>L3("Փոխանցել","Перевести","Transfer");const RCP=n=>lang==="ru"?n+" чек"+(n%10==1&&n%100!=11?"":n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?"а":"ов"):lang==="en"?n+" receipt"+(n==1?"":"s"):n+" կտրոն";
 const CASHOK=()=>L3("դրամարկղը ճիշտ է","касса сходится","till is correct");const CASHD=d=>L3(`դրամարկղում ${d<0?"պակաս":"ավել"}`,`в кассе ${d<0?"недостача":"излишек"}`,`till ${d<0?"short":"over"}`);
 function dsCash(D){if(!D.hasCnt)return"";const a=Math.round(Math.abs(D.diff));return a<1?L3("Դրամարկղը ճիշտ է","Касса сходится","Till is correct")+" ✓":`${L3("Դրամարկղ","Касса","Till")} · ${D.diff<0?L3("պակաս","недостача","short"):L3("ավել","излишек","over")} ${money(a)}`}
@@ -7526,7 +7534,7 @@ function updOff(){const el=$("offSlot");if(!el)return;const n=OUTBOX.length;cons
 window.addEventListener("online",()=>{updOff();syncOutbox()});window.addEventListener("offline",updOff);setInterval(syncOutbox,30000);
 /* ---- stock count on the phone ---- */
 function renderCountPhone(){const op=S.op=S.op&&S.op.type==="count"?S.op:{type:"count",counts:{},group:"wine",q:"",cat:"c_red"};op.cat=op.cat||"c_red";
-  const L=S.products.filter(p=>stockable(p)&&p.stock!=null&&(op.cat==="all"||catOf(p)===op.cat||(op.cat==="c_ing"&&isIng(p)))&&(!op.q||(p.name+" "+(p.variant||"")).toLowerCase().includes(op.q.toLowerCase()))).sort((a,b)=>a.name.localeCompare(b.name));
+  const L=S.products.filter(p=>stockable(p)&&p.stock!=null&&(op.cat==="all"||catOf(p)===op.cat||(op.cat==="c_ing"&&isIng(p)))&&(!op.q||srchHit(p.name+" "+(p.variant||""),op.q))).sort((a,b)=>a.name.localeCompare(b.name));
   const isSet=id=>op.counts[id]!==""&&op.counts[id]!=null;const nAll=L.length,nDone=L.filter(p=>isSet(p.id)).length;const LV=op.todo?L.filter(p=>!isSet(p.id)):L;
   const entered=Object.entries(op.counts).filter(([,v])=>v!==""&&v!=null);let dv=0;entered.forEach(([id,v])=>{const p=prodOf(id);if(p)dv+=(+v-(p.stock||0))*(S.costs[id]||0)});
   const fmt=v=>Math.round(v*100)/100;
@@ -7838,7 +7846,7 @@ function openLangMenu(b){const ex=$("langMenu");if(ex){closeLangMenu();return}b=
 /* U5: money fields show 19,000 while code keeps reading the plain number */
 (function(){const SEL='#wl_cash,#sh_pr,#se_pr,#sa_p,#sa_gp,#sa_c,#rg_o,#re_oc,#re_cc,#py_a,#np_p,#np_gp,#np_c,#ex_a,#cz_s,#cz_c,#g_ci,#sf_rate,[data-coa],[data-shprice],[data-bam],[data-xp],[data-tipin],[data-ivc]';
   const D=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,"value");
-  const raw=v=>{let x=String(v==null?"":v).replace(/\s/g,"").replace(/,/g,"");x=x.replace(/[^\d.\-]/g,"");const i=x.indexOf(".");if(i>=0)x=x.slice(0,i+1)+x.slice(i+1).replace(/\./g,"");return x};
+  const raw=v=>{let x=String(v==null?"":v).replace(/\s/g,"").replace(/,/g,"");x=x.replace(/[^\d.]/g,"");const i=x.indexOf(".");if(i>=0)x=x.slice(0,i+1)+x.slice(i+1).replace(/\./g,"");return x};
   const fmt=r=>{if(r===""||r==="-")return r;const neg=r[0]==="-";let [a,b]=r.replace("-","").split(".");a=(a||"").replace(/^0+(?=\d)/,"");const g=a.replace(/\B(?=(\d{3})+(?!\d))/g,",");return(neg?"-":"")+g+(b!=null?"."+b:"")};
   const up=el=>{if(el._mf||el.type!=="number")return;el._mf=1;const v=D.get.call(el);el.type="text";el.setAttribute("inputmode",/sa_c|np_c|ivc/.test(el.id+(el.dataset.ivc!=null?"ivc":""))?"decimal":"numeric");el.setAttribute("autocomplete","off");el.classList.add("mfld");
     Object.defineProperty(el,"value",{configurable:true,get(){return raw(D.get.call(el))},set(v){D.set.call(el,fmt(raw(v)))}});D.set.call(el,fmt(raw(v)));
