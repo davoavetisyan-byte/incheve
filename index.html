@@ -4807,7 +4807,7 @@ const GPB=()=>Math.max(1,+(S.settings.gpb||6));
 function prodOf(id){return S.products.find(x=>x.id===id)}
 function bottleOf(p){return p&&p.bottleId?prodOf(p.bottleId):null}
 function glassesLeft(b){return b&&b.stock!=null?Math.round(b.stock*GPB()):null}
-function fmtBottles(s){if(s==null)return"";const g=GPB();const tot=Math.round(s*g);const full=Math.floor(tot/g);const rem=tot%g;if(!full&&rem)return`${rem} ${t("gls")}`;return rem?`${full} ${t("btl")} + ${rem} ${t("gls")}`:`${full} ${t("btl")}`}
+function fmtBottles(s){if(s==null)return"";const g=GPB();const tot=Math.round(s*g);if(tot<0)return`${L3("պակաս","минус","short")} ${fmtBottles(-s)}`;const full=Math.floor(tot/g);const rem=tot%g;if(!full&&rem)return`${rem} ${t("gls")}`;return rem?`${full} ${t("btl")} + ${rem} ${t("gls")}`:`${full} ${t("btl")}`}
 async function deductStockOld(items,sign){ // replaced by the recipe/tasting aware version
   const need={};
   for(const l of items){const p=prodOf(l.id);if(!p)continue;const b=bottleOf(p);
@@ -4821,13 +4821,19 @@ function lowOf(p){if(!p)return null;const l=p.low==null||p.low===""?null:+p.low;
 function isLow(p){const l=lowOf(p);return p.stock!=null&&l!=null&&p.stock<=l+1e-6}
 function expDays(p){if(!p||!p.exp||(p.stock!=null&&p.stock<=0))return null;const t0=new Date();t0.setHours(0,0,0,0);return Math.round((new Date(p.exp+"T00:00")-t0)/864e5)}
 /* opened bottles: openedAt is stamped by deductStock when a bottle goes from whole to partial */
-function openDays(p){if(!p||!p.openedAt||p.stock==null||!isBtlP(p))return null;if(Math.abs(p.stock-Math.round(p.stock))<1e-4)return null;return Math.floor((Date.now()-p.openedAt)/864e5)}
+function remGl(v){const g=GPB();return((Math.round((+v||0)*g))%g+g)%g}
+function openDays(p){if(!p||!p.openedAt||p.stock==null||!isBtlP(p)||p.stock<=0)return null;if(remGl(p.stock)===0)return null;return Math.floor((Date.now()-p.openedAt)/864e5)}
 function openWarn(){const v=+(S.settings.openWarn);return v>0?v:3}
 function openOldBottles(){const L=oldOpenList();const el=document.createElement("div");el.className="vsheet";
   el.innerHTML=`<div class="vbox" role="dialog"><div class="vh"><b>${L3("Վաղուց բացված շշեր","Давно открытые бутылки","Bottles open for a while")}</b><small class="muted">${L3(`${openWarn()} օր և ավել`,`${openWarn()} дн. и больше`,`${openWarn()}+ days`)} · ${L3("առաջարկեք գավաթով կամ ստուգեք համը","предложите бокалом или проверьте вкус","push by the glass or taste-check")}</small></div>
-   <div class="plist" style="padding:0 16px 8px">${L.map(p=>`<div class="prow" style="cursor:default"><span class="pm"><span class="pt">${esc(dName(p))}</span><small class="ps">${fmtBottles(p.stock)} · ${L3("բացվել է","открыта","opened")} ${fmtDT(p.openedAt)}</small></span>${openPill(p)}</div>`).join("")||`<div class="empty">—</div>`}</div>
+   <div class="plist" style="padding:0 16px 8px">${L.map(p=>`<div class="prow" style="cursor:default"><span class="pm"><span class="pt">${esc(dName(p))}</span><small class="ps">${fmtBottles(p.stock)} · ${L3("բացվել է","открыта","opened")} ${fmtDT(p.openedAt)}</small></span>${openPill(p)}${S.write?`<button class="btn sm ghost" data-opfin="${esc(p.id)}" title="${L3("Բաց շիշը վերջացել է կամ թափվել է","Открытая бутылка закончилась или вылита","The open bottle is finished or poured out")}">${L3("Վերջացել է","Закончилась","Finished")}</button>`:""}</div>`).join("")||`<div class="empty">—</div>`}</div>
    <button class="vcancel">${t("close")}</button></div>`;
-  document.body.append(el);el.onclick=e=>{if(e.target===el||e.target.closest(".vcancel"))el.remove()}}
+  document.body.append(el);el.onclick=e=>{if(e.target===el||e.target.closest(".vcancel"))el.remove()}
+  el.querySelectorAll("[data-opfin]").forEach(b=>b.onclick=async()=>{const p=prodOf(b.dataset.opfin);if(!p)return;b.disabled=true;
+    try{const ref=S.db.doc("products/"+p.id);const sn=await ref.get();const cur=sn.exists?+sn.data().stock:+p.stock;const G=GPB();const left=remGl(cur);const nv=Math.max(0,Math.floor(Math.round(cur*G)/G));
+      await ref.update({stock:nv,openedAt:null});p.stock=nv;p.openedAt=null;
+      const gp=S.products.find(x=>x.bottleId===p.id);if(left>0)S.db.collection("moves").add({type:"off",date:dayKey(new Date()),ts:Date.now(),reason:"wr_spoiled",items:[gp?{id:gp.id,name:gp.name,variant:"Glass",qty:left}:{id:p.id,name:p.name,variant:p.variant||"",qty:Math.round(left/G*1e4)/1e4}],note:L3("Բաց շշի մնացորդ","Остаток открытой бутылки","Open bottle leftover"),by:S.uid||"",...whoStamp()}).catch(()=>{});
+      toast(`${dName(p)} · ${fmtBottles(nv)}`);b.closest(".prow").remove();if(!el.querySelector("[data-opfin]"))el.remove();if(S.tab==="stock"){$("main").innerHTML="";render()}}catch(e){b.disabled=false;toast(errMsg(e))}})}
 function openPill(p){const d=openDays(p);if(d==null)return"";const bad=d>=openWarn();return`<span class="pill opnp${bad?" old":""}" title="${L3("Շիշը բացվել է","Бутылка открыта","Bottle opened")} ${fmtDT(p.openedAt)}">🍷 ${d<1?L3("բացվել է այսօր","открыта сегодня","opened today"):L3(`բաց է ${d} օր`,`открыта ${d} дн.`,`open ${d} day${d>1?"s":""}`)}</span>`}
 function oldOpenList(){return S.products.filter(p=>p.active!==false&&openDays(p)!=null&&openDays(p)>=openWarn()).sort((a,b)=>a.openedAt-b.openedAt)}
 function expPill(p){const d=expDays(p);if(d==null||d>5)return"";return`<span class="pill expp ${d<0?"gone":d<=2?"soon":"near"}" title="${t("ex_date")} ${dmy(p.exp)}">⏳ ${d<0?t("ex_gone"):d===0?t("p_today"):d+" "+t("bl_days")}</span>`}
@@ -6335,7 +6341,7 @@ function applySession(){const se=S.session;const bz=boundStaff();
 const MIG_ING=[["ing_creamcheese","Կրեմ պանիր","kg","CHEESE"],["ing_driedtom","Չորալոլիկ","kg","INGREDIENT"],["ing_spices","Համեմունքներ","Piece","INGREDIENT"],["ing_lavash","Լավաշ","Piece","BREAD"],["ing_crisp","Չորահաց","Piece","BREAD"],["ing_oil","Ձեթ","l","INGREDIENT"],["ing_tea_green","Թեյ կանաչ","Piece","TEA"],["ing_tea_black","Թեյ սև","Piece","TEA"],["ing_tea_herb","Թեյ խոտաբույսերով","Piece","TEA"]];
 /* re-read the flag from the server so a one-time update can never run twice (e.g. before settings finished loading) */
 /* new-version notice (Netlify build only): the package carries version.json; when it changes, offer a one-tap reload */
-const BUILD="20261205023840";
+const BUILD="20261216194557";
 (function(){if(/^__/.test(BUILD)||!/^https?:/.test(location.protocol))return;let shown=false;
   const chk=()=>{if(shown||document.hidden)return;fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.b||j.b===BUILD||shown)return;shown=true;
     const el=document.createElement("div");el.className="upbar";el.innerHTML=`<span class="upsp" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5l1.9 5.6 5.6 1.9-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.9z"/><path d="M19 15l.8 2.2 2.2.8-2.2.8L19 21l-.8-2.2-2.2-.8 2.2-.8z"/></svg></span><span>${L3("Կա նոր տարբերակ","Есть новая версия","New version available")}</span><button type="button" class="upgo">${L3("Թարմացնել","Обновить","Update")}</button>`;document.body.appendChild(el);
@@ -7204,7 +7210,7 @@ async function deductStock(items,sign){const need={};
     if(Array.isArray(p.recipe)&&p.recipe.length){p.recipe.forEach(r0=>{const r=rPick(r0,(+l.qty||1)*rQty(r0));const ip=prodOf(r.id);if(ip&&ip.stock!=null&&+r.qty)need[r.id]=(need[r.id]||0)+l.qty*rQty(r)});continue}
     const b=bottleOf(p);if(b&&b.stock!=null){need[b.id]=(need[b.id]||0)+l.qty*(l.ml?l.ml/BOTTLE_ML:1/GPB())}else if(p.stock!=null){need[p.id]=(need[p.id]||0)+l.qty}}
   for(const [id,amt] of Object.entries(need)){try{const ref=S.db.doc("products/"+id);const sn=await ref.get();const cur=sn.exists?sn.data().stock:null;
-    if(typeof cur==="number"){const pp0=prodOf(id);const nv=stSnap(pp0,cur-sign*amt);const fr=v=>Math.abs(v-Math.round(v))>1e-4;const up={stock:nv};if(pp0&&isBtlP(pp0)){if(fr(nv)&&!fr(cur))up.openedAt=Date.now();else if(!fr(nv)&&(sn.data().openedAt))up.openedAt=null}await ref.update(up);const pp=prodOf(id);const l=lowOf(pp);if(sign>0&&pp&&l!=null&&nv<=l+1e-6&&cur>l+1e-6)lowAlert(pp,nv)}}catch(e){if(isNetErr(e))outboxPush({kind:"deduct",raw:{id,amt:sign*amt}})}}}
+    if(typeof cur==="number"){const pp0=prodOf(id);const nv=stSnap(pp0,cur-sign*amt);const up={stock:nv};if(pp0&&isBtlP(pp0)){const gN=Math.round(nv*GPB()),gC=Math.round(cur*GPB()),G=GPB();const opN=remGl(nv)>0;/* a new bottle is opened when the stock goes from whole to partial, or when the open bottle runs out and the next one is started in the same sale */if(opN&&(remGl(cur)===0||(gN<gC&&Math.ceil(gN/G)<Math.ceil(gC/G))))up.openedAt=Date.now();else if(!opN&&(sn.data().openedAt))up.openedAt=null}await ref.update(up);const pp=prodOf(id);const l=lowOf(pp);if(sign>0&&pp&&l!=null&&nv<=l+1e-6&&cur>l+1e-6)lowAlert(pp,nv)}}catch(e){if(isNetErr(e))outboxPush({kind:"deduct",raw:{id,amt:sign*amt}})}}}
 function quickOrder(id){const p=prodOf(id);if(!p)return;let sup=(p.supplier||(supOf(p)||{}).name||"").trim();let q=Math.max(1,Math.ceil((+p.par||6)-Math.max(0,+p.stock||0)));const unit=x=>x.variant==="Bottle"||x.group==="wine"?t("btl"):t("pcs");
   const el=document.createElement("div");el.className="vsheet";document.body.append(el);
   let note=S._qoNote||"";const draw=()=>{const c=supFind(sup);const ph=c&&intlPhone(c.phone);const txt=orderText([{p,q}],unit,{contact:c&&c.person,lang:ordLangOf(c?c.name:sup),note});const m=encodeURIComponent(txt);
